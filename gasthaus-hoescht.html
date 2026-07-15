@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berggasthaus Höchst — 1600m ü.M.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F0E6;--white:#FFFFFF;--card:#FFFFFF;--elevated:#FAFAF7;
+  --cream:#F5F0E6;--stone:#d4cabA;--muted:#8a8070;
+  --amber:#b8872e;--gold:#d4a040;--bright:#e6a520;
+  --moss:#3D5A3E;--forest:#1A2E1E;--pine:#0F1F15;--night:#0a0f0b;
+  --text:#1a1a18;--dim:#6a6458;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--amber);color:#fff}
+
+/* ── Loader ── */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .8s,visibility .8s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#loader h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:var(--cream);letter-spacing:2px}
+#loader span{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold)}
+.loader-bar{width:120px;height:1px;background:rgba(245,240,230,.15);overflow:hidden}
+.loader-fill{height:100%;background:var(--gold);animation:load 1.5s ease-out forwards;width:0}
+@keyframes load{to{width:100%}}
+
+/* ── Reveal ── */
+[data-reveal]{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.19,1,.22,1),transform 1s cubic-bezier(.19,1,.22,1)}
+[data-reveal="left"]{transform:translateX(-60px)}
+[data-reveal="right"]{transform:translateX(60px)}
+[data-reveal="scale"]{transform:scale(.94)}
+[data-reveal].vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ── Nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px clamp(24px,5vw,60px);display:flex;align-items:center;justify-content:space-between;transition:all .5s cubic-bezier(.19,1,.22,1)}
+nav.scrolled{padding:12px clamp(24px,5vw,60px);background:rgba(255,255,255,.95);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px 30px rgba(0,0,0,.06)}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo h1{font-family:'Playfair Display',serif;font-size:17px;font-weight:500;color:var(--cream);transition:color .4s;white-space:nowrap}
+nav.scrolled .logo h1{color:var(--forest)}
+.logo small{font-size:8px;font-weight:600;letter-spacing:3px;color:var(--gold);opacity:.8}
+nav.scrolled .logo small{color:var(--amber)}
+.menu{display:flex;gap:24px;align-items:center}
+.menu a{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#FFFFFF;transition:color .3s;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.menu a:hover{color:var(--gold)}
+nav.scrolled .menu a{color:#1a1a18;text-shadow:none;font-weight:600}
+nav.scrolled .menu a:hover{color:var(--amber)}
+.menu-cta{padding:14px 32px!important;background:#D4513A!important;color:#fff!important;font-weight:700!important;letter-spacing:2.5px!important;border:none!important;border-radius:4px!important;transition:all .35s!important;box-shadow:0 4px 24px rgba(212,81,58,.4)!important;text-shadow:none!important;font-size:11px!important}
+.menu-cta:hover{background:#c0442e!important;transform:translateY(-2px)!important;box-shadow:0 8px 32px rgba(212,81,58,.5)!important}
+nav.scrolled .menu-cta{background:#D4513A!important;color:#fff!important;box-shadow:0 4px 20px rgba(212,81,58,.35)!important}
+.burg{display:none;background:none;border:none;cursor:pointer}
+@media(max-width:900px){.menu{display:none}.burg{display:block}}
+
+/* ── Hero ── */
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden;display:flex;align-items:flex-end}
+.hero-bg{position:absolute;inset:-10%;width:120%;height:120%;animation:ken 25s ease-in-out infinite alternate}
+@keyframes ken{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.08) translate(-1%,-2%)}}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,11,.2) 0%,rgba(10,15,11,0) 25%,rgba(10,15,11,.3) 55%,rgba(10,15,11,.9) 100%)}
+.hero-vin{position:absolute;inset:0;box-shadow:inset 0 0 200px 60px rgba(10,15,11,.3)}
+.hero-inner{position:relative;z-index:2;padding:0 clamp(24px,6vw,100px) clamp(60px,10vh,120px);max-width:900px}
+.hero-ey{font-size:10px;font-weight:400;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+.hero h2{font-family:'Playfair Display',serif;font-size:clamp(44px,9vw,100px);font-weight:400;line-height:.92;color:#fff;margin-bottom:28px;letter-spacing:-1px}
+.hero h2 i{font-style:italic;color:var(--gold)}
+.hero-p{font-size:16px;font-weight:300;line-height:1.9;color:rgba(245,240,230,.7);max-width:460px;margin-bottom:44px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{font-family:'Outfit',sans-serif;font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;padding:18px 40px;cursor:pointer;border:none;transition:all .4s;display:inline-block}
+.btn-am{background:#D4513A;color:#fff;box-shadow:0 4px 24px rgba(212,81,58,.4);font-weight:600}
+.btn-am:hover{background:#c0442e;transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,81,58,.5)}
+.btn-gh{background:transparent;color:rgba(245,240,230,.8);border:1px solid rgba(245,240,230,.25)}
+.btn-gh:hover{border-color:#fff;color:#fff}
+.scroll-cue{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue .line{width:1px;height:60px;background:linear-gradient(transparent,rgba(212,160,64,.5));animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.2;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+.scroll-cue span{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
+
+/* ── Typography ── */
+.ey{font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.st{font-family:'Playfair Display',serif;font-weight:400;line-height:1.1;margin-bottom:24px;letter-spacing:-.5px;color:var(--text)}
+.st-lg{font-size:clamp(32px,5vw,56px)}
+.st-md{font-size:clamp(26px,4vw,42px)}
+.st.light{color:var(--cream)}
+.hr{width:40px;height:1px;background:var(--amber);opacity:.4;margin-bottom:28px}
+.hr.light{background:rgba(245,240,230,.2)}
+.bd{font-size:15px;line-height:1.9;font-weight:300;color:var(--dim)}
+.bd.light{color:rgba(245,240,230,.55)}
+
+/* ── Sections ── */
+.sec{padding:clamp(80px,12vw,160px) clamp(24px,6vw,100px)}
+.sec-white{background:var(--white)}
+.sec-cream{background:var(--cream)}
+.sec-dark{background:var(--forest)}
+.sec-night{background:var(--night)}
+.mx{max-width:1240px;margin:0 auto}
+
+/* ── Split ── */
+.spl{display:flex;gap:clamp(40px,6vw,100px)}
+@media(max-width:900px){.spl{flex-direction:column}}
+.spl-t{flex:1 1 420px;min-width:260px}
+.spl-m{flex:1 1 480px;min-width:260px}
+
+/* ── Photo ── */
+.ph{position:relative;overflow:hidden;background:#e0dbd0;border-radius:3px}
+.ph img{transition:transform 1.2s cubic-bezier(.19,1,.22,1)}
+.ph:hover img{transform:scale(1.05)}
+
+/* ── Features (on dark bg) ── */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;margin-top:60px;background:rgba(245,240,230,.06)}
+.fc{padding:36px 32px;background:rgba(26,46,30,.6);transition:background .4s}
+.fc:hover{background:rgba(26,46,30,.8)}
+.fc h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;margin-bottom:10px;color:var(--cream)}
+.fc p{font-size:13px;line-height:1.8;color:rgba(245,240,230,.45)}
+.fc::before{content:'';display:block;width:24px;height:1px;background:var(--gold);margin-bottom:20px;opacity:.5;transition:width .4s}
+.fc:hover::before{width:48px;opacity:1}
+
+/* ── Room Cards ── */
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px}
+.rc{position:relative;height:480px;overflow:hidden;cursor:pointer;border-radius:4px}
+.rc img{transition:transform 1.2s cubic-bezier(.19,1,.22,1)}
+.rc:hover img{transform:scale(1.08)}
+.rc::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(10,15,11,.8));border-radius:4px}
+.rc-info{position:absolute;bottom:0;left:0;right:0;padding:36px;z-index:2;transform:translateY(10px);transition:transform .6s cubic-bezier(.19,1,.22,1)}
+.rc:hover .rc-info{transform:none}
+.rc-ey{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.rc-info h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:400;color:#fff;margin-bottom:6px}
+.rc-price{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold)}
+.rc-price span{font-family:'Outfit',sans-serif;font-size:11px;color:rgba(245,240,230,.5);margin-left:4px}
+
+/* ── Horiz Gallery ── */
+.hgal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 clamp(24px,6vw,100px) 20px;cursor:grab;scrollbar-width:none}
+.hgal::-webkit-scrollbar{display:none}
+.hgal .hi{flex:0 0 auto;scroll-snap-align:start;border-radius:4px;overflow:hidden}
+.hgal .hi img{transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.hgal .hi:hover img{transform:scale(1.04)}
+
+/* ── Activity cards (light) ── */
+.act{padding:28px 24px;background:var(--white);border-left:3px solid var(--moss);border-radius:0 4px 4px 0;transition:transform .3s,box-shadow .3s}
+.act:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.06)}
+.act h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;margin-bottom:6px;color:var(--text)}
+.act p{font-size:13px;line-height:1.7;color:var(--dim)}
+
+/* ── Tags ── */
+.tags{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+.tg{font-size:10px;font-weight:400;letter-spacing:2.5px;text-transform:uppercase;padding:14px 26px;border:1px solid rgba(245,240,230,.1);color:rgba(245,240,230,.6);transition:all .4s;cursor:default}
+.tg:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── Parallax ── */
+.par{position:relative;height:70vh;min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.par-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-attachment:fixed}
+@media(max-width:768px){.par-bg{background-attachment:scroll}}
+.par-ov{position:absolute;inset:0;background:rgba(10,15,11,.45)}
+
+/* ── Hours (dark bg) ── */
+.hrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;margin-top:48px;background:rgba(245,240,230,.06)}
+.hb{padding:24px 28px;background:rgba(26,46,30,.5)}
+.hb .hl{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hb .ht{font-size:14px;color:rgba(245,240,230,.5);line-height:1.6}
+
+/* ── Price Pills (light) ── */
+.prow{display:flex;gap:6px;flex-wrap:wrap;margin:40px 0 16px}
+.pp{flex:1 1 200px;padding:24px;background:var(--cream);border-radius:4px;position:relative}
+.pp::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--moss);opacity:.5;border-radius:3px 0 0 3px}
+.pp .pl{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.pp .pv{font-family:'Playfair Display',serif;font-size:22px;color:var(--moss)}
+
+/* ── Contact ── */
+.ct-phone{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);font-weight:400;color:var(--cream);display:block;margin-bottom:16px;transition:color .3s}
+.ct-phone:hover{color:var(--gold)}
+.ct-email{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);transition:opacity .3s}
+.ct-email:hover{opacity:.6}
+
+/* ── Footer ── */
+footer{padding:28px clamp(24px,6vw,100px);background:var(--night);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer span:first-child{font-family:'Playfair Display',serif;font-size:14px;color:rgba(245,240,230,.25)}
+footer span:last-child{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,230,.12)}
+
+/* ── Grain ── */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     AI DISCOVERABILITY LAYER — Schema.org JSON-LD
+     This is what makes ChatGPT, Gemini, Perplexity and Google AI
+     able to read, understand and RECOMMEND this business.
+     Built by ALPN Studio.
+     ══════════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Restaurant", "Hotel", "LodgingBusiness"],
+      "@id": "https://gasthaus-hoechst.ch/#business",
+      "name": "Berggasthaus Höchst",
+      "alternateName": "Berggasthaus Hoechst",
+      "description": "Berggasthaus und Hotel auf 1600 m ü.M. im Skigebiet Elsigen-Metsch zwischen Frutigen und Adelboden. Panoramaterrasse mit Bergblick, währschafte Berner Küche, Käsespezialitäten und Fondue. 6 Hotelzimmer und Gruppenunterkunft für bis zu 100 Personen. Direkt neben dem Skilift Metsch, ganzjährig mit dem Auto erreichbar, 50 Gratisparkplätze.",
+      "url": "https://gasthaus-hoechst.ch",
+      "telephone": "+41336714425",
+      "email": "info@gasthaus-hoechst.ch",
+      "priceRange": "CHF 18-120",
+      "currenciesAccepted": "CHF",
+      "paymentAccepted": "Bargeld, EC-Karte, Kreditkarte",
+      "servesCuisine": ["Schweizer Küche", "Berner Küche", "Käsespezialitäten", "Fondue", "Alpine Küche"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Höchst 3",
+        "addressLocality": "Achseten",
+        "postalCode": "3725",
+        "addressRegion": "Bern",
+        "addressCountry": "CH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 46.5478,
+        "longitude": 7.6089,
+        "elevation": "1600 m"
+      },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday"], "opens": "15:00", "closes": "21:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "11:00", "closes": "21:00" },
+        { "@type": "OpeningHoursSpecification", "name": "Frühstücksbuffet", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "11:00" }
+      ],
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Panoramaterrasse mit Bergblick", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Gratisparkplätze (50)", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Ski-in / Ski-out", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Familienfreundlich", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Gruppen bis 100 Personen", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Wintergarten", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Gratis WLAN", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Ganzjährig mit dem Auto erreichbar", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Hochzeiten und Feiern (bis 90 Plätze)", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Seminare", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Reisebus-Zufahrt", "value": true }
+      ],
+      "petsAllowed": true,
+      "smokingAllowed": false,
+      "numberOfRooms": 6,
+      "starRating": { "@type": "Rating", "ratingValue": "3" },
+      "acceptsReservations": true,
+      "hasMenu": { "@id": "https://gasthaus-hoechst.ch/#menu" },
+      "makesOffer": [
+        { "@type": "Offer", "name": "Hotelzimmer mit Frühstück", "price": "85", "priceCurrency": "CHF", "description": "Pro Person und Nacht, zzgl. Kurtaxen" },
+        { "@type": "Offer", "name": "Hotelzimmer Halbpension", "price": "120", "priceCurrency": "CHF" },
+        { "@type": "Offer", "name": "Gruppenunterkunft mit Frühstück", "price": "70", "priceCurrency": "CHF" },
+        { "@type": "Offer", "name": "Gruppenunterkunft Halbpension", "price": "105", "priceCurrency": "CHF" },
+        { "@type": "Offer", "name": "Frühstücksbuffet (externe Gäste)", "price": "18", "priceCurrency": "CHF" }
+      ],
+      "nearbyAttractions": ["Skigebiet Elsigen-Metsch", "Adelboden", "Oeschinensee", "Blausee", "Frutigen"]
+    },
+    {
+      "@type": "Menu",
+      "@id": "https://gasthaus-hoechst.ch/#menu",
+      "name": "Speisekarte Berggasthaus Höchst",
+      "hasMenuSection": [
+        {
+          "@type": "MenuSection",
+          "name": "Käsespezialitäten",
+          "description": "Unser Markenzeichen — mit echtem Alpkäse aus der Region",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Käseschnitte", "description": "Klassische Berner Käseschnitte mit Alpkäse" },
+            { "@type": "MenuItem", "name": "Fondue", "description": "Würziges Käsefondue mit Alpkäse" }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Frühstücksbuffet",
+          "description": "Mittwoch bis Sonntag, 08:00 bis 11:00 Uhr. Auch für externe Gäste.",
+          "offers": { "@type": "Offer", "price": "18", "priceCurrency": "CHF" }
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Saisonale Küche",
+          "description": "Währschafte Berner Gerichte mit frischen Zutaten aus der Region"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://gasthaus-hoechst.ch/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hat das Berggasthaus Höchst Parkplätze?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja, 50 Gratisparkplätze direkt vor dem Haus. Das Berggasthaus Höchst ist ganzjährig mit dem Auto erreichbar. Auch Kleinbusse können bis zum Haus fahren." }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist das Berggasthaus Höchst im Winter erreichbar?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Ganzjährig mit dem Auto erreichbar. Im Winter hält der Skibus ab Frutigen direkt vor dem Haus. Das Haus liegt direkt neben dem Skilift Metsch im Skigebiet Elsigen-Metsch." }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist das Berggasthaus Höchst familienfreundlich?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Es gibt Familienzimmer mit zwei Schlafzimmern für bis zu 5 Gäste. Kinder zahlen beim Frühstücksbuffet CHF 1.– pro Lebensjahr (4 bis 12 Jahre). Im Skigebiet gibt es zwei Kinder-Skilifte zur freien Benutzung." }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann man im Berggasthaus Höchst eine Hochzeit feiern?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Das Restaurant bietet 50 Sitzplätze, mit dem abtrennbaren Saal insgesamt bis zu 90 Plätze. Ideal für Hochzeiten, Geburtstage, Taufen, Familienfeste und Seminare. Individuelle Menüvorschläge werden gerne erstellt." }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie weit ist das Berggasthaus Höchst vom Skilift entfernt?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Der Skilift Metsch liegt nur etwa 50 Meter vom Berggasthaus entfernt. Das Skigebiet Elsigen-Metsch bietet 30 km präparierte Pisten, einen Snowpark, Ski Cross und Schneeschuhtrails." }
+        },
+        {
+          "@type": "Question",
+          "name": "Auf welcher Höhe liegt das Berggasthaus Höchst?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Das Berggasthaus Höchst liegt auf knapp 1 600 Metern über Meer im Berner Oberland, zwischen Frutigen und Adelboden, mit Panoramablick auf Adelboden und die umliegenden Bergketten." }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann man im Berggasthaus Höchst mit einer Gruppe übernachten?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Die Gruppenunterkunft bietet Platz für bis zu 100 Personen in Mehrbettzimmern — ideal für Schulen, Vereine und Firmen. Ab CHF 70 pro Person und Nacht mit Frühstück, CHF 105 mit Halbpension." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader"><h2>Berggasthaus Höchst</h2><span>1 600 m ü.M.</span><div class="loader-bar"><div class="loader-fill"></div></div></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo"><h1>Berggasthaus Höchst</h1><small>1600m</small></a>
+  <div class="menu">
+    <a href="#restaurant">Restaurant</a>
+    <a href="#rooms">Zimmer</a>
+    <a href="#erleben">Erleben</a>
+    <a href="#feiern">Feiern</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#kontakt" class="menu-cta">Jetzt Reservieren</a>
+  </div>
+  <button class="burg" id="burg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f0ebe0" stroke-width="1.5"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="13" x2="16" y2="13"/></svg></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=85&fit=crop" alt="Swiss Alps"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-vin"></div>
+  <div class="hero-inner">
+    <div class="hero-ey" data-reveal>Berner Oberland · Elsigen-Metsch</div>
+    <h2 data-reveal class="d1">Berggasthaus<br><i>Höchst</i></h2>
+    <p class="hero-p" data-reveal class="d2">Auf 1 600 Metern, wo die Luft klar ist und der Blick bis Adelboden reicht. Direkt an der Piste, umgeben von Stille.</p>
+    <div class="hero-btns" data-reveal class="d3">
+      <a href="#kontakt" class="btn btn-am">Jetzt Reservieren</a>
+      <a href="#restaurant" class="btn btn-gh">Entdecken</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div><span>Scroll</span></div>
+</section>
+
+<!-- WELCOME -->
+<section class="sec sec-white">
+  <div class="mx spl">
+    <div class="spl-t">
+      <div class="ey" data-reveal>Willkommen</div>
+      <h2 class="st st-lg" data-reveal class="d1">Ein Ort, der<br>atmen lässt</h2>
+      <div class="hr" data-reveal class="d2"></div>
+      <p class="bd" style="margin-bottom:20px" data-reveal class="d2">Zwischen Frutigen und Adelboden, direkt neben dem Skilift Metsch — das Berggasthaus Höchst ist seit Generationen Anlaufpunkt für alle, die gutes Essen und ehrliche Gastfreundschaft suchen.</p>
+      <p class="bd" data-reveal class="d3">Ganzjährig erreichbar mit dem Auto. 50 Gratisparkplätze direkt vor dem Haus. Im Winter hält der Skibus vor der Tür.</p>
+      <div style="display:flex;gap:36px;flex-wrap:wrap;margin-top:40px" data-reveal class="d4">
+        <div><div style="font-family:'Playfair Display',serif;font-size:40px;color:var(--forest)">90</div><div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px">Sitzplätze</div></div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:40px;color:var(--forest)">6</div><div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px">Hotelzimmer</div></div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:40px;color:var(--forest)">100</div><div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px">Gruppenbetten</div></div>
+      </div>
+    </div>
+    <div class="spl-m" data-reveal="right">
+      <div style="display:grid;grid-template-columns:5fr 4fr;gap:6px">
+        <div class="ph" style="height:320px;grid-row:span 2"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Ansicht-1.jpg" alt="Sommer"></div>
+        <div class="ph" style="height:157px"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Ansicht-Winter.jpg" alt="Winter"></div>
+        <div class="ph" style="height:157px"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Aussicht-2.jpg" alt="Blick"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANT -->
+<section id="restaurant" class="sec sec-dark">
+  <div class="mx spl" style="flex-direction:row-reverse">
+    <div class="spl-t">
+      <div class="ey" data-reveal>Restaurant</div>
+      <h2 class="st st-lg light" data-reveal class="d1">Währschafte Küche,<br>grossartige Aussicht</h2>
+      <div class="hr light" data-reveal class="d2"></div>
+      <p class="bd light" style="margin-bottom:20px" data-reveal class="d2">Saisonale Gerichte und Berner Käsespezialitäten auf der Panoramaterrasse. Blick auf Adelboden und die umliegenden Gipfel.</p>
+      <p class="bd light" data-reveal class="d3">An kalten Tagen der Wintergarten, bei richtig rauem Wetter das Fondue. 50 Plätze Restaurant, 40 im Saal.</p>
+    </div>
+    <div class="spl-m" data-reveal="left">
+      <div style="display:grid;grid-template-rows:3fr 2fr;gap:6px;height:520px">
+        <div class="ph"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Terrasse.jpg" alt="Terrasse"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <div class="ph"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Essraum.jpg" alt="Restaurant"></div>
+          <div class="ph"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Terrasse-Winter.jpg" alt="Wintergarten"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mx feat">
+    <div class="fc"><h3>Saisonale Küche</h3><p>Frische Zutaten aus der Region. Währschafte Berner Gerichte und Tagesempfehlungen.</p></div>
+    <div class="fc"><h3>Käsespezialitäten</h3><p>Käseschnitte und Fondue mit echtem Alpkäse — das Markenzeichen des Hauses.</p></div>
+    <div class="fc"><h3>Frühstücksbuffet</h3><p>Mi–So, 08–11 Uhr. Auch für externe Gäste. Erwachsene CHF 18.–</p></div>
+  </div>
+  <div class="mx hrs">
+    <div class="hb"><div class="hl">Sommer</div><div class="ht">Mi–Fr 15–21 Uhr<br>Sa–So 11–21 Uhr</div></div>
+    <div class="hb"><div class="hl">Hochsaison</div><div class="ht">Jul–Aug täglich<br>15–21 / 11–21 Uhr</div></div>
+    <div class="hb"><div class="hl">Frühstück</div><div class="ht">Mi–So 08–11 Uhr<br>Reservation Vortag</div></div>
+  </div>
+</section>
+
+<!-- PARALLAX -->
+<div class="par">
+  <div class="par-bg" style="background-image:url('https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1920&q=80&fit=crop')"></div>
+  <div class="par-ov"></div>
+  <div style="position:relative;z-index:2;text-align:center;padding:0 24px;max-width:750px" data-reveal>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,56px);font-weight:400;color:#fff;line-height:1.15;margin-bottom:16px">50 Meter zum Skilift.<br>30 Kilometer Piste.</h2>
+    <p style="font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)">Elsigen-Metsch · Snowpark · Schlittelbahn</p>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<section id="rooms" class="sec sec-white">
+  <div class="mx">
+    <div data-reveal>
+      <div class="ey">Übernachten</div>
+      <h2 class="st st-lg">Einfach gut schlafen</h2>
+      <div class="hr"></div>
+      <p class="bd" style="max-width:480px;margin-bottom:56px">Sechs Hotelzimmer und Gruppenunterkünfte für bis zu 100 Personen. Wochenende zu zweit oder Schulreise — wir haben Platz.</p>
+    </div>
+    <div class="rooms" data-reveal="scale">
+      <div class="rc"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Schlafzimmer-2.jpg" alt="Hotel"><div class="rc-info"><div class="rc-ey">Hotel</div><h3>Hotelzimmer</h3><div class="rc-price">ab CHF 85 <span>/ Nacht</span></div></div></div>
+      <div class="rc"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Schlafzimmer-3.jpg" alt="Familie"><div class="rc-info"><div class="rc-ey">Familie</div><h3>Familienzimmer</h3><div class="rc-price">2 Schlafzimmer <span>· bis 5 Gäste</span></div></div></div>
+      <div class="rc"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Schlafzimmer-11.jpg" alt="Gruppen"><div class="rc-info"><div class="rc-ey">Gruppen</div><h3>Gruppenunterkunft</h3><div class="rc-price">ab CHF 70 <span>/ Nacht</span></div></div></div>
+    </div>
+    <div class="prow" data-reveal>
+      <div class="pp"><div class="pl">Hotel B&B</div><div class="pv">ab CHF 85</div></div>
+      <div class="pp"><div class="pl">Hotel HP</div><div class="pv">ab CHF 120</div></div>
+      <div class="pp"><div class="pl">Gruppe B&B</div><div class="pv">ab CHF 70</div></div>
+      <div class="pp"><div class="pl">Gruppe HP</div><div class="pv">ab CHF 105</div></div>
+    </div>
+    <p data-reveal style="font-size:11px;color:var(--muted);margin-top:12px">Pro Person/Nacht, zzgl. Kurtaxen. Gratis WLAN.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec sec-cream" style="padding-bottom:clamp(40px,6vw,80px)">
+  <div style="padding:0 0 0 clamp(24px,6vw,100px);margin-bottom:32px" data-reveal>
+    <div class="ey">Impressionen</div>
+    <h2 class="st st-md">Einblicke</h2>
+  </div>
+  <div class="hgal" id="hgal">
+    <div class="hi ph" style="width:500px;height:360px;flex-shrink:0"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Aussicht.jpg" alt="Panorama"></div>
+    <div class="hi ph" style="width:300px;height:360px;flex-shrink:0"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Ansicht-1.jpg" alt="Sommer"></div>
+    <div class="hi ph" style="width:420px;height:360px;flex-shrink:0"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Terrasse.jpg" alt="Terrasse"></div>
+    <div class="hi ph" style="width:300px;height:360px;flex-shrink:0"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Aussicht-Winter.jpg" alt="Winter"></div>
+    <div class="hi ph" style="width:360px;height:360px;flex-shrink:0"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Essraum.jpg" alt="Restaurant"></div>
+    <div class="hi ph" style="width:300px;height:360px;flex-shrink:0"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Skilift.jpg" alt="Skilift"></div>
+    <div class="hi ph" style="width:400px;height:360px;flex-shrink:0"><img src="https://www.gruppenhaus.ch/images/haus/699/Berggasthaus-H_chst-Schlafzimmer-4.jpg" alt="Zimmer"></div>
+    <div class="hi ph" style="width:340px;height:360px;flex-shrink:0"><img src="https://files.web.host.ch/5a/f3/5af35c23-9f9d-43cc-ae74-f180b6d27a6c.jpg" alt="Gasthaus"></div>
+  </div>
+  <div style="text-align:center;margin-top:16px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)">← Seitwärts scrollen →</div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="erleben" class="sec sec-white">
+  <div class="mx spl">
+    <div class="spl-t">
+      <div class="ey" data-reveal>Erleben</div>
+      <h2 class="st st-lg" data-reveal class="d1">Sommer wie<br>Winter</h2>
+      <div class="hr" data-reveal class="d2"></div>
+      <p class="bd" style="margin-bottom:36px" data-reveal class="d2">30 km Pisten im Winter, unzählige Wanderwege im Sommer. Oeschinensee und Blausee in der Nähe. Alles ab der Haustür.</p>
+      <div style="display:grid;gap:6px" data-reveal class="d3">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <div class="act" style="flex:1 1 200px"><h4>Skifahren</h4><p>30 km Pisten. Skilift 50m. Snowpark.</p></div>
+          <div class="act" style="flex:1 1 200px"><h4>Wandern</h4><p>Alpweiden, Bergwälder, Grate.</p></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <div class="act" style="flex:1 1 200px"><h4>Schlitteln</h4><p>3,5 km Bahn nach Elsigbach.</p></div>
+          <div class="act" style="flex:1 1 200px"><h4>Oeschinensee</h4><p>UNESCO-Welterbe. 34 Min.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="spl-m" data-reveal="right">
+      <div class="ph" style="height:600px;border-radius:4px"><img src="https://images.unsplash.com/photo-1565992441121-4367c2967103?w=800&q=80&fit=crop" alt="Skiing"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="feiern" class="sec sec-dark" style="text-align:center">
+  <div class="mx" style="max-width:800px">
+    <div class="ey" data-reveal>Feiern & Tagen</div>
+    <h2 class="st st-lg light" data-reveal class="d1">Ihr Anlass<br>in den Bergen</h2>
+    <div class="hr light" data-reveal class="d2" style="margin-left:auto;margin-right:auto"></div>
+    <p class="bd light" style="max-width:500px;margin:0 auto" data-reveal class="d3">Bis 90 Sitzplätze mit Saal. Individuelle Menüvorschläge und eine Aussicht, die jede Feier unvergesslich macht.</p>
+    <div class="tags" data-reveal class="d4">
+      <span class="tg">Hochzeiten</span><span class="tg">Geburtstage</span><span class="tg">Firmenanlässe</span>
+      <span class="tg">Familienfeste</span><span class="tg">Seminare</span><span class="tg">Taufen</span>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section class="sec sec-cream">
+  <div class="mx spl">
+    <div class="spl-t" data-reveal>
+      <div class="ey">Anreise</div>
+      <h2 class="st st-lg">So finden<br>Sie uns</h2>
+      <div class="hr"></div>
+    </div>
+    <div class="spl-m" data-reveal="right" style="display:flex;gap:32px;flex-wrap:wrap">
+      <div style="flex:1 1 200px"><h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px">Auto</h3><p class="bd" style="font-size:14px">Ganzjährig erreichbar. 50 Gratisparkplätze. Ab Frutigen oder Adelboden ca. 10 km.</p></div>
+      <div style="flex:1 1 200px"><h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px">Zug</h3><p class="bd" style="font-size:14px">Bis Frutigen. Im Winter Skibus direkt vor das Haus. Sommer: Minibus für Gruppen.</p></div>
+      <div style="flex:1 1 200px"><h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px">Bus</h3><p class="bd" style="font-size:14px">Zufahrt bis zum Haus. Parkplatz für Kleinbusse vorhanden.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt" class="sec sec-dark" style="text-align:center">
+  <div class="mx" style="max-width:600px">
+    <div class="ey" data-reveal>Kontakt & Reservation</div>
+    <h2 class="st st-lg light" data-reveal class="d1">Wir freuen uns<br>auf Sie</h2>
+    <div data-reveal class="d2" style="margin:40px 0 48px">
+      <a href="tel:+41336714425" class="ct-phone">+41 33 671 44 25</a>
+      <a href="mailto:info@gasthaus-hoechst.ch" class="ct-email">info@gasthaus-hoechst.ch</a>
+    </div>
+    <div data-reveal class="d3" style="display:inline-block;padding:28px 40px;border:1px solid rgba(245,240,230,.08);text-align:left">
+      <div style="font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Adresse</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;color:rgba(245,240,230,.6);line-height:1.7">Höchst 3<br>3725 Achseten<br>Schweiz</div>
+    </div>
+  </div>
+</section>
+
+<footer><span>Berggasthaus Höchst</span><span>Website by ALPN Studio</span></footer>
+
+<script>
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),1800));
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>100));
+
+document.getElementById('burg').onclick=()=>{let m=document.getElementById('mmenu');if(m){m.remove();return}
+m=document.createElement('div');m.id='mmenu';m.style.cssText='position:fixed;inset:0;background:rgba(26,46,30,.97);z-index:190;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;backdrop-filter:blur(30px)';
+['Restaurant','Zimmer','Erleben','Feiern','Kontakt'].forEach((t,i)=>{const a=document.createElement('a');a.href='#'+(t==='Zimmer'?'rooms':t.toLowerCase());a.textContent=t;a.style.cssText="font-family:'Playfair Display',serif;font-size:32px;font-weight:400;color:var(--cream);letter-spacing:2px;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s,color .3s";a.onmouseenter=()=>a.style.color='var(--gold)';a.onmouseleave=()=>a.style.color='var(--cream)';a.onclick=()=>m.remove();m.appendChild(a);setTimeout(()=>{a.style.opacity='1';a.style.transform='none'},100+i*80)});
+const c=document.createElement('button');c.innerHTML='&times;';c.style.cssText='position:absolute;top:24px;right:28px;background:none;border:none;color:var(--cream);font-size:28px;cursor:pointer';c.onclick=()=>m.remove();m.appendChild(c);document.body.appendChild(m)};
+
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('[data-reveal]').forEach(e=>ro.observe(e));
+
+const g=document.getElementById('hgal');let dn=false,sx=0,sl=0;
+g.onmousedown=e=>{dn=true;sx=e.pageX-g.offsetLeft;sl=g.scrollLeft;g.style.cursor='grabbing'};
+g.onmouseleave=g.onmouseup=()=>{dn=false;g.style.cursor='grab'};
+g.onmousemove=e=>{if(!dn)return;e.preventDefault();g.scrollLeft=sl-(e.pageX-g.offsetLeft-sx)*1.5};
+</script>
+</body>
+</html>
